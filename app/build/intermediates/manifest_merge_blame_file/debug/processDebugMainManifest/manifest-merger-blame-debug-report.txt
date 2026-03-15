@@ -46,15 +46,15 @@
 34-->/home/mikavanoverveldt/AndroidStudioProjects/RunningIntervalTimer/app/src/main/AndroidManifest.xml:24:19-61
 35
 36    <permission
-36-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/3ec3bc237aefc0e0e8fa2b072cba9a66/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+36-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/a48f1e4ca25614ac3f0bcb849827245b/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
 37        android:name="com.runningintervaltimer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-37-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/3ec3bc237aefc0e0e8fa2b072cba9a66/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+37-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/a48f1e4ca25614ac3f0bcb849827245b/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
 38        android:protectionLevel="signature" />
-38-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/3ec3bc237aefc0e0e8fa2b072cba9a66/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
+38-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/a48f1e4ca25614ac3f0bcb849827245b/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
 39
 40    <uses-permission android:name="com.runningintervaltimer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-40-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/3ec3bc237aefc0e0e8fa2b072cba9a66/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
-40-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/3ec3bc237aefc0e0e8fa2b072cba9a66/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+40-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/a48f1e4ca25614ac3f0bcb849827245b/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+40-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/a48f1e4ca25614ac3f0bcb849827245b/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
 41    <!--
 42 ──────────────────────────────────────────────────────────────────────
 43         Application
@@ -67,7 +67,7 @@
 48        android:allowBackup="true"
 48-->/home/mikavanoverveldt/AndroidStudioProjects/RunningIntervalTimer/app/src/main/AndroidManifest.xml:31:9-35
 49        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-49-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/3ec3bc237aefc0e0e8fa2b072cba9a66/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
+49-->[androidx.core:core:1.15.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/a48f1e4ca25614ac3f0bcb849827245b/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
 50        android:debuggable="true"
 51        android:extractNativeLibs="false"
 52        android:icon="@mipmap/ic_launcher"
@@ -131,82 +131,82 @@
 85-->/home/mikavanoverveldt/AndroidStudioProjects/RunningIntervalTimer/app/src/main/AndroidManifest.xml:63:13-53
 86
 87        <uses-library
-87-->[androidx.wear.compose:compose-foundation:1.4.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/eb182fa352ad1e0e7943a45779b09b82/transformed/compose-foundation-1.4.0/AndroidManifest.xml:23:9-25:40
+87-->[androidx.wear.compose:compose-foundation:1.6.0-rc01] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/d0f7cef3c52b03c860257b85c0db043d/transformed/compose-foundation-1.6.0-rc01/AndroidManifest.xml:23:9-25:40
 88            android:name="wear-sdk"
-88-->[androidx.wear.compose:compose-foundation:1.4.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/eb182fa352ad1e0e7943a45779b09b82/transformed/compose-foundation-1.4.0/AndroidManifest.xml:24:13-36
+88-->[androidx.wear.compose:compose-foundation:1.6.0-rc01] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/d0f7cef3c52b03c860257b85c0db043d/transformed/compose-foundation-1.6.0-rc01/AndroidManifest.xml:24:13-36
 89            android:required="false" />
-89-->[androidx.wear.compose:compose-foundation:1.4.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/eb182fa352ad1e0e7943a45779b09b82/transformed/compose-foundation-1.4.0/AndroidManifest.xml:25:13-37
+89-->[androidx.wear.compose:compose-foundation:1.6.0-rc01] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/d0f7cef3c52b03c860257b85c0db043d/transformed/compose-foundation-1.6.0-rc01/AndroidManifest.xml:25:13-37
 90
 91        <activity
-91-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/eacb9a548c610a4015a0abd642e525c9/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
+91-->[androidx.compose.ui:ui-tooling-android:1.9.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/b63d6e0c30c5ee73a0b737838e297914/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
 92            android:name="androidx.compose.ui.tooling.PreviewActivity"
-92-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/eacb9a548c610a4015a0abd642e525c9/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
+92-->[androidx.compose.ui:ui-tooling-android:1.9.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/b63d6e0c30c5ee73a0b737838e297914/transformed/ui-tooling/AndroidManifest.xml:24:13-71
 93            android:exported="true" />
-93-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/eacb9a548c610a4015a0abd642e525c9/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
+93-->[androidx.compose.ui:ui-tooling-android:1.9.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/b63d6e0c30c5ee73a0b737838e297914/transformed/ui-tooling/AndroidManifest.xml:25:13-36
 94
 95        <provider
-95-->[androidx.emoji2:emoji2:1.3.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e615dfaa2f51d53e396e5a39216b633d/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+95-->[androidx.emoji2:emoji2:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/28016d53a4c7596c2d2b0e62669142e9/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
 96            android:name="androidx.startup.InitializationProvider"
-96-->[androidx.emoji2:emoji2:1.3.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e615dfaa2f51d53e396e5a39216b633d/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+96-->[androidx.emoji2:emoji2:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/28016d53a4c7596c2d2b0e62669142e9/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
 97            android:authorities="com.runningintervaltimer.androidx-startup"
-97-->[androidx.emoji2:emoji2:1.3.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e615dfaa2f51d53e396e5a39216b633d/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+97-->[androidx.emoji2:emoji2:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/28016d53a4c7596c2d2b0e62669142e9/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
 98            android:exported="false" >
-98-->[androidx.emoji2:emoji2:1.3.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e615dfaa2f51d53e396e5a39216b633d/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+98-->[androidx.emoji2:emoji2:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/28016d53a4c7596c2d2b0e62669142e9/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
 99            <meta-data
-99-->[androidx.emoji2:emoji2:1.3.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e615dfaa2f51d53e396e5a39216b633d/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+99-->[androidx.emoji2:emoji2:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/28016d53a4c7596c2d2b0e62669142e9/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
 100                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-100-->[androidx.emoji2:emoji2:1.3.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e615dfaa2f51d53e396e5a39216b633d/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+100-->[androidx.emoji2:emoji2:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/28016d53a4c7596c2d2b0e62669142e9/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
 101                android:value="androidx.startup" />
-101-->[androidx.emoji2:emoji2:1.3.0] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e615dfaa2f51d53e396e5a39216b633d/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+101-->[androidx.emoji2:emoji2:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/28016d53a4c7596c2d2b0e62669142e9/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
 102            <meta-data
-102-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e8b2c2c4f3938b1642e7c8956d602eb0/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+102-->[androidx.lifecycle:lifecycle-process:2.9.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/032346ebcec6801885a9fc2c359a989c/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:29:13-31:52
 103                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-103-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e8b2c2c4f3938b1642e7c8956d602eb0/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+103-->[androidx.lifecycle:lifecycle-process:2.9.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/032346ebcec6801885a9fc2c359a989c/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:30:17-78
 104                android:value="androidx.startup" />
-104-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/e8b2c2c4f3938b1642e7c8956d602eb0/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+104-->[androidx.lifecycle:lifecycle-process:2.9.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/032346ebcec6801885a9fc2c359a989c/transformed/lifecycle-process-2.9.0/AndroidManifest.xml:31:17-49
 105            <meta-data
-105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+105-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
 106                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-106-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+106-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
 107                android:value="androidx.startup" />
-107-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+107-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
 108        </provider>
 109
 110        <receiver
-110-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+110-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
 111            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-111-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+111-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
 112            android:directBootAware="false"
-112-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+112-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
 113            android:enabled="true"
-113-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+113-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
 114            android:exported="true"
-114-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+114-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
 115            android:permission="android.permission.DUMP" >
-115-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+115-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
 116            <intent-filter>
-116-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+116-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
 117                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-117-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
-117-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+117-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+117-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
 118            </intent-filter>
 119            <intent-filter>
-119-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+119-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
 120                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-120-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
-120-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+120-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+120-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
 121            </intent-filter>
 122            <intent-filter>
-122-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+122-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
 123                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-123-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
-123-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+123-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+123-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
 124            </intent-filter>
 125            <intent-filter>
-125-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+125-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
 126                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-126-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
-126-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/mikavanoverveldt/.gradle/caches/8.11/transforms/58d22a9170678d3559107c461b228064/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+126-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+126-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/mikavanoverveldt/.gradle/caches/9.4.0/transforms/5fa5dec17b4c4019d5d21eac253c39ed/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
 127            </intent-filter>
 128        </receiver>
 129    </application>

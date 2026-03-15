@@ -21,6 +21,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -35,6 +36,22 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+        freeCompilerArgs += listOf(
+            "-opt-in=kotlin.RequiresOptIn",
+        )
+    }
+
+    @Suppress("UnstableApiUsage")
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/LICENSE.md",
+                "META-INF/LICENSE-notice.md",
+                "META-INF/*.kotlin_module",
+                "kotlin/**",
+                "DebugProbesKt.bin",
+            )
+        }
     }
 
     buildFeatures {
@@ -47,21 +64,15 @@ dependencies {
     val composeBom = platform(libs.compose.bom)
     implementation(composeBom)
     implementation(libs.compose.ui)
-    implementation(libs.compose.ui.tooling.preview)
-    implementation(libs.compose.foundation)
     debugImplementation(libs.compose.ui.tooling)
 
-    // Wear OS Compose
-    implementation(libs.wear.compose.material)
+    // Wear OS Compose — Material 3
+    implementation(libs.wear.compose.material3)
     implementation(libs.wear.compose.foundation)
     implementation(libs.wear.compose.navigation)
 
     // Wear OS
     implementation(libs.wear.ongoing)
-
-    // Horologist
-    implementation(libs.horologist.composables)
-    implementation(libs.horologist.compose.layout)
 
     // Activity + Lifecycle
     implementation(libs.activity.compose)

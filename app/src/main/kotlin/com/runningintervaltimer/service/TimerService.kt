@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -14,7 +15,6 @@ import androidx.core.app.NotificationCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import androidx.wear.ongoing.OngoingActivity
-import androidx.wear.ongoing.Status
 import com.runningintervaltimer.MainActivity
 import com.runningintervaltimer.R
 import com.runningintervaltimer.domain.model.TimerConfig
@@ -26,36 +26,26 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
 class TimerService : LifecycleService() {
 
-    // -------------------------------------------------------------------------
-    // Injected dependencies
-    // -------------------------------------------------------------------------
-
     @Inject lateinit var notificationManager: NotificationManager
 
-    // -------------------------------------------------------------------------
-    // Companion / static interface
-    // -------------------------------------------------------------------------
-
     companion object {
-        const val CHANNEL_ID          = "timer_channel"
-        const val NOTIFICATION_ID     = 1
+        private const val CHANNEL_ID      = "timer_channel"
+        private const val NOTIFICATION_ID = 1
 
-        const val ACTION_START        = "com.runningintervaltimer.ACTION_START"
-        const val ACTION_STOP         = "com.runningintervaltimer.ACTION_STOP"
+        private const val ACTION_START        = "com.runningintervaltimer.ACTION_START"
+        private const val ACTION_STOP         = "com.runningintervaltimer.ACTION_STOP"
 
-        const val EXTRA_TRAIN_MINUTES = "extra_train_minutes"
-        const val EXTRA_TRAIN_SECONDS = "extra_train_seconds"
-        const val EXTRA_REST_MINUTES  = "extra_rest_minutes"
-        const val EXTRA_REST_SECONDS  = "extra_rest_seconds"
+        private const val EXTRA_TRAIN_MINUTES = "extra_train_minutes"
+        private const val EXTRA_TRAIN_SECONDS = "extra_train_seconds"
+        private const val EXTRA_REST_MINUTES  = "extra_rest_minutes"
+        private const val EXTRA_REST_SECONDS  = "extra_rest_seconds"
 
-        /** Shared state observable by any Activity / ViewModel. */
         private val _timerState = MutableStateFlow(TimerState())
         val timerState: StateFlow<TimerState> = _timerState.asStateFlow()
 
@@ -74,36 +64,31 @@ class TimerService : LifecycleService() {
             }
     }
 
-    // -------------------------------------------------------------------------
-    // Vibration patterns
-    // -------------------------------------------------------------------------
-
-    // Two short pulses → switching TO train  (go!)
-    private val VIBRATE_TRAIN = longArrayOf(0, 100, 80, 100)
-    // One long pulse → switching TO rest  (stop)
-    private val VIBRATE_REST  = longArrayOf(0, 400)
-
-    // -------------------------------------------------------------------------
-    // Private state
-    // -------------------------------------------------------------------------
+    // Pre-built vibration effects — allocated once per service lifecycle
+    private lateinit var vibrateTrainEffect: VibrationEffect
+    private lateinit var vibrateRestEffect: VibrationEffect
 
     private var timerJob: Job? = null
     private lateinit var vibrator: Vibrator
-    private var ongoingActivity: OngoingActivity? = null
-
-    // -------------------------------------------------------------------------
-    // Lifecycle
-    // -------------------------------------------------------------------------
+    private lateinit var openPendingIntent: PendingIntent
 
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
+        openPendingIntent = PendingIntent.getActivity(
+            this, 0,
+            Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
         vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             (getSystemService(VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
         } else {
             @Suppress("DEPRECATION")
             getSystemService(VIBRATOR_SERVICE) as Vibrator
         }
+        // Pre-create vibration effects (minSdk 30 >= API 26, VibrationEffect always available)
+        vibrateTrainEffect = VibrationEffect.createWaveform(longArrayOf(0, 100, 80, 100), -1)
+        vibrateRestEffect  = VibrationEffect.createWaveform(longArrayOf(0, 400), -1)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -113,7 +98,7 @@ class TimerService : LifecycleService() {
                 val config = extractConfig(intent)
                 if (config.isValid()) startTimer(config)
             }
-            ACTION_STOP  -> stopTimer()
+            ACTION_STOP -> stopTimer()
         }
         return START_STICKY
     }
@@ -123,62 +108,50 @@ class TimerService : LifecycleService() {
         super.onDestroy()
     }
 
-    // -------------------------------------------------------------------------
-    // Timer control
-    // -------------------------------------------------------------------------
-
     private fun startTimer(config: TimerConfig) {
         timerJob?.cancel()
 
-        _timerState.update {
-            TimerState(
-                isRunning        = true,
-                segment          = TimerSegment.TRAIN,
-                remainingMs      = config.trainDurationMs,
-                trainDurationMs  = config.trainDurationMs,
-                restDurationMs   = config.restDurationMs,
-            )
-        }
+        _timerState.value = TimerState(
+            isRunning       = true,
+            segment         = TimerSegment.TRAIN,
+            remainingMs     = config.trainDurationMs,
+            trainDurationMs = config.trainDurationMs,
+            restDurationMs  = config.restDurationMs,
+        )
 
-        // Create the OngoingActivity first, as it modifies the notification builder
-        val (notification, ongoingActivity) = createOngoingActivityWithNotification(_timerState.value)
-        this.ongoingActivity = ongoingActivity
-
-        // Start foreground with the notification that includes ongoing activity metadata
+        val (notification, _) = createOngoingActivityWithNotification()
         startForeground(NOTIFICATION_ID, notification)
 
         timerJob = lifecycleScope.launch {
-            val tickMs = 100L   // 100 ms resolution — smooth UI without excessive CPU
+            val tickMs = 100L
+            // Anchor to wall-clock time so accumulated delay() jitter never drifts.
+            // segmentStartedAt tracks when the current segment began (elapsedRealtime ms).
+            var segmentStartedAt = SystemClock.elapsedRealtime()
+
             while (true) {
                 delay(tickMs)
 
-                val current = _timerState.value
-                val newRemaining = current.remainingMs - tickMs
+                val current         = _timerState.value
+                val segmentDuration = if (current.segment == TimerSegment.TRAIN)
+                    current.trainDurationMs else current.restDurationMs
+                val remaining       = (segmentDuration - (SystemClock.elapsedRealtime() - segmentStartedAt))
+                    .coerceAtLeast(0L)
 
-                if (newRemaining <= 0L) {
-                    // Segment finished → switch
+                if (remaining == 0L) {
                     val nextSegment = if (current.segment == TimerSegment.TRAIN)
                         TimerSegment.REST else TimerSegment.TRAIN
                     val nextDuration = if (nextSegment == TimerSegment.TRAIN)
                         current.trainDurationMs else current.restDurationMs
 
                     vibrate(nextSegment)
+                    segmentStartedAt = SystemClock.elapsedRealtime()
 
-                    _timerState.update { state ->
-                        state.copy(
-                            segment     = nextSegment,
-                            remainingMs = nextDuration,
-                        )
-                    }
+                    _timerState.value = current.copy(
+                        segment     = nextSegment,
+                        remainingMs = nextDuration,
+                    )
                 } else {
-                    _timerState.update { state ->
-                        state.copy(remainingMs = newRemaining)
-                    }
-                }
-
-                // Update notification every second
-                if (_timerState.value.remainingMs % 1_000L < tickMs) {
-                    updateNotification(_timerState.value)
+                    _timerState.value = current.copy(remainingMs = remaining)
                 }
             }
         }
@@ -187,29 +160,19 @@ class TimerService : LifecycleService() {
     private fun stopTimer() {
         timerJob?.cancel()
         timerJob = null
-        _timerState.update { it.copy(isRunning = false) }
-        ongoingActivity = null
+        val current = _timerState.value
+        if (current.isRunning) {
+            _timerState.value = current.copy(isRunning = false)
+        }
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
 
-    // -------------------------------------------------------------------------
-    // Haptics
-    // -------------------------------------------------------------------------
-
     private fun vibrate(nextSegment: TimerSegment) {
-        val pattern = if (nextSegment == TimerSegment.TRAIN) VIBRATE_TRAIN else VIBRATE_REST
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
-        } else {
-            @Suppress("DEPRECATION")
-            vibrator.vibrate(pattern, -1)
-        }
+        vibrator.vibrate(
+            if (nextSegment == TimerSegment.TRAIN) vibrateTrainEffect else vibrateRestEffect
+        )
     }
-
-    // -------------------------------------------------------------------------
-    // Notification + Ongoing Activity API
-    // -------------------------------------------------------------------------
 
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
@@ -223,72 +186,24 @@ class TimerService : LifecycleService() {
         notificationManager.createNotificationChannel(channel)
     }
 
-    private fun buildNotificationBuilder(state: TimerState): NotificationCompat.Builder {
-        val openIntent = PendingIntent.getActivity(
-            this, 0,
-            Intent(this, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        )
-
-        val segmentLabel = state.segment.name        // "TRAIN" or "REST"
-        val remainSec    = (state.remainingMs / 1_000L).toInt()
-        val mm           = remainSec / 60
-        val ss           = remainSec % 60
-        val timeText     = "%d:%02d".format(mm, ss)
-
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+    private fun createOngoingActivityWithNotification(): Pair<Notification, OngoingActivity> {
+        val notifBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_timer)
-            .setContentTitle(segmentLabel)
-            .setContentText(timeText)
-            .setContentIntent(openIntent)
+            .setContentTitle("Interval timer active")
+            .setContentIntent(openPendingIntent)
             .setOngoing(true)
             .setCategory(NotificationCompat.CATEGORY_WORKOUT)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-    }
 
-    private fun buildNotification(state: TimerState): Notification =
-        buildNotificationBuilder(state).build()
-
-    private fun createOngoingActivityWithNotification(state: TimerState): Pair<Notification, OngoingActivity> {
-        val openIntent = PendingIntent.getActivity(
-            this, 0,
-            Intent(this, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        )
-
-        val status = Status.Builder()
-            .addTemplate(state.segment.name)
-            .build()
-
-        val notifBuilder = buildNotificationBuilder(state)
         val ongoingActivity = OngoingActivity.Builder(applicationContext, NOTIFICATION_ID, notifBuilder)
             .setAnimatedIcon(R.drawable.ic_timer)
             .setStaticIcon(R.drawable.ic_timer)
-            .setTouchIntent(openIntent)
-            .setStatus(status)
+            .setTouchIntent(openPendingIntent)
             .build()
             .also { it.apply(applicationContext) }
 
         return Pair(notifBuilder.build(), ongoingActivity)
     }
-
-    private fun updateNotification(state: TimerState) {
-        val notification = buildNotification(state)
-        notificationManager.notify(NOTIFICATION_ID, notification)
-
-        // Keep the OngoingActivity status text in sync.
-        val remainSec = (state.remainingMs / 1_000L).toInt()
-        val mm = remainSec / 60
-        val ss = remainSec % 60
-        val status = Status.Builder()
-            .addTemplate("${state.segment.name} ${"${mm}:${"%02d".format(ss)}"}")
-            .build()
-        ongoingActivity?.update(applicationContext, status)
-    }
-
-    // -------------------------------------------------------------------------
-    // Helpers
-    // -------------------------------------------------------------------------
 
     private fun extractConfig(intent: Intent): TimerConfig = TimerConfig(
         trainMinutes = intent.getIntExtra(EXTRA_TRAIN_MINUTES, 0),

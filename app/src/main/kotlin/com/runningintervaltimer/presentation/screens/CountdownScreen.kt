@@ -1,6 +1,5 @@
 package com.runningintervaltimer.presentation.screens
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -14,154 +13,156 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.wear.compose.material.*
+import androidx.wear.compose.material3.*
+import com.runningintervaltimer.R
 import com.runningintervaltimer.domain.model.TimerSegment
 import com.runningintervaltimer.domain.model.TimerState
+import kotlinx.coroutines.flow.StateFlow
 
-private val TrainColor = Color(0xFF4CAF50)   // green
-private val RestColor  = Color(0xFF2196F3)   // blue
-private val TrackColor = Color(0xFF424242)
+// Fixed palette
+private val ArcTrackColor    = Color(0xFF333333)
+private val ArcTrainColor    = Color.White
+private val ArcRestColor     = Color(0xFFAAAAAA)
+private val LabelTrainColor  = Color.White
+private val LabelRestColor   = Color(0xFFAAAAAA)
+private val TimerTextColor   = Color.White
+private val ButtonBackground = Color.White
+private val ButtonIconColor  = Color.Black
+
+// Stable animation spec — allocated once
+private val ProgressAnimSpec = tween<Float>(durationMillis = 150)
 
 /**
- * Main countdown screen.
+ * Page 1 — Main countdown display.
  *
- * Layout (circular):
- *  - Segment label ("TRAIN" / "REST") at top
- *  - Large countdown timer in centre
- *  - A progress arc drawn behind the content
- *  - Toggle chip at the bottom
+ * Collects [timerStateFlow] internally so that only this composable recomposes
+ * on every tick — the parent pager/nav graph is unaffected.
  */
 @Composable
 fun CountdownScreen(
-    state: TimerState,
+    timerStateFlow: StateFlow<TimerState>,
     onToggle: () -> Unit,
-    onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val accentColor by animateColorAsState(
-        targetValue = if (state.segment == TimerSegment.TRAIN) TrainColor else RestColor,
-        animationSpec = tween(durationMillis = 500),
-        label = "accentColor"
-    )
+    val state by timerStateFlow.collectAsState()
+
+    val isTrain = state.segment == TimerSegment.TRAIN
+    val arcColor = if (isTrain) ArcTrainColor else ArcRestColor
+    val labelColor = if (isTrain) LabelTrainColor else LabelRestColor
 
     val animatedProgress by animateFloatAsState(
-        targetValue = state.progress,
-        animationSpec = tween(durationMillis = 200),
-        label = "progress"
+        targetValue   = state.progress,
+        animationSpec = ProgressAnimSpec,
+        label         = "progress",
     )
 
+    // Avoid String.format overhead every 100ms recomposition
     val remainSec = (state.remainingMs / 1_000L).toInt()
-    val mm = remainSec / 60
-    val ss = remainSec % 60
-    val timeText = "%d:%02d".format(mm, ss)
+    val minutes = remainSec / 60
+    val seconds = remainSec % 60
+    val timeText = remember(minutes, seconds) {
+        buildString(5) {
+            append(minutes)
+            append(':')
+            if (seconds < 10) append('0')
+            append(seconds)
+        }
+    }
 
-    Scaffold(
-        modifier = modifier,
-        timeText = {},
-        vignette = { Vignette(vignettePosition = VignettePosition.TopAndBottom) },
-    ) {
+    val typography = MaterialTheme.typography
+    val segmentLabelStyle = remember(typography) {
+        typography.labelMedium.copy(
+            fontWeight    = FontWeight.Bold,
+            letterSpacing = 1.sp,
+        )
+    }
+    val timerDigitStyle = typography.displayMedium
+
+    val density = LocalDensity.current
+    val arcStrokePx = remember(density) { with(density) { 10.dp.toPx() } }
+    val arcStroke = remember(arcStrokePx) { Stroke(width = arcStrokePx, cap = StrokeCap.Round) }
+
+    // Resolve painters unconditionally so Compose can cache them
+    val playPainter = painterResource(R.drawable.ic_play)
+    val stopPainter = painterResource(R.drawable.ic_stop)
+
+    ScreenScaffold(modifier = modifier) { _ ->
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .fillMaxSize()
-                .background(MaterialTheme.colors.background)
+                .background(Color.Black)
                 .drawBehind {
-                    val strokeWidth = 12.dp.toPx()
-                    val inset = strokeWidth / 2f
+                    val inset = arcStrokePx / 2f
+                    val arcSize = Size(size.width - arcStrokePx, size.height - arcStrokePx)
                     val topLeft = Offset(inset, inset)
-                    val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
-                    val sweepAngle = 360f * animatedProgress
 
-                    // Track arc
                     drawArc(
-                        color = TrackColor,
+                        color      = ArcTrackColor,
                         startAngle = -90f,
                         sweepAngle = 360f,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
+                        useCenter  = false,
+                        topLeft    = topLeft,
+                        size       = arcSize,
+                        style      = arcStroke,
                     )
-                    // Progress arc
                     drawArc(
-                        color = accentColor,
+                        color      = arcColor,
                         startAngle = -90f,
-                        sweepAngle = sweepAngle,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
+                        sweepAngle = 360f * animatedProgress,
+                        useCenter  = false,
+                        topLeft    = topLeft,
+                        size       = arcSize,
+                        style      = arcStroke,
                     )
-                }
+                },
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxSize(),
+                modifier            = Modifier.fillMaxSize(),
             ) {
-                // ── Segment label ──────────────────────────────────────────
+                // Extra top space so the content clears the TimeText arc
+                Spacer(modifier = Modifier.height(20.dp))
+
                 Text(
-                    text = state.segment.name,
-                    color = accentColor,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 3.sp,
+                    text      = state.segment.name.lowercase().replaceFirstChar { it.uppercase() },
+                    color     = labelColor,
+                    style     = segmentLabelStyle,
                     textAlign = TextAlign.Center,
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
-                // ── Countdown digits ───────────────────────────────────────
                 Text(
-                    text = timeText,
-                    color = MaterialTheme.colors.onBackground,
-                    fontSize = 40.sp,
-                    fontWeight = FontWeight.Light,
+                    text      = timeText,
+                    color     = TimerTextColor,
+                    style     = timerDigitStyle,
                     textAlign = TextAlign.Center,
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                // ── Start / Stop toggle chip ───────────────────────────────
-                ToggleChip(
-                    checked = state.isRunning,
-                    onCheckedChange = { onToggle() },
-                    label = {
-                        Text(
-                            text = if (state.isRunning) "STOP" else "START",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    },
-                    toggleControl = {
-                        Icon(
-                            imageVector = ToggleChipDefaults.switchIcon(checked = state.isRunning),
-                            contentDescription = if (state.isRunning) "Stop timer" else "Start timer",
-                        )
-                    },
-                    modifier = Modifier
-                        .width(100.dp)
-                        .height(32.dp),
-                    colors = ToggleChipDefaults.toggleChipColors(
-                        checkedStartBackgroundColor = accentColor.copy(alpha = 0.4f),
-                        checkedEndBackgroundColor   = accentColor.copy(alpha = 0.2f),
+                FilledIconButton(
+                    onClick  = onToggle,
+                    modifier = Modifier.size(44.dp),
+                    colors   = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = ButtonBackground,
+                        contentColor   = ButtonIconColor,
                     ),
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                // ── Settings shortcut ──────────────────────────────────────
-                CompactChip(
-                    onClick = onSettingsClick,
-                    label = { Text("Settings", fontSize = 10.sp) },
-                    modifier = Modifier
-                        .width(80.dp)
-                        .height(24.dp),
-                )
+                ) {
+                    Icon(
+                        painter            = if (state.isRunning) stopPainter else playPainter,
+                        contentDescription = if (state.isRunning) "Stop" else "Start",
+                        modifier           = Modifier.size(24.dp),
+                    )
+                }
             }
         }
     }

@@ -7,7 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
+import androidx.wear.compose.material3.AppScaffold
 import com.runningintervaltimer.presentation.navigation.TimerNavGraph
 import com.runningintervaltimer.presentation.theme.IntervalTimerTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -15,7 +15,6 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    // ── Permission launcher (POST_NOTIFICATIONS, Android 13+) ────────────────
     private val requestPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { /* no-op */ }
 
@@ -25,8 +24,9 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             IntervalTimerTheme {
-                val navController = rememberSwipeDismissableNavController()
-                TimerNavGraph(navController = navController)
+                AppScaffold {
+                    TimerNavGraph()
+                }
             }
         }
     }
